@@ -12,6 +12,7 @@ import tn.esprit.autoloc.repository.ReservationRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 import tn.esprit.autoloc.web.dto.ReservationDTO;
 import tn.esprit.autoloc.web.dto.ReservationMapper;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -24,14 +25,17 @@ public class ReservationServiceImpl implements IReservationService {
     private final ReservationRepository reservationRepository;
     private final ClientRepository clientRepository;
     private final VehiculeRepository vehiculeRepository;
+    private final ReservationMapper reservationMapper;
 
     public ReservationServiceImpl(
             ReservationRepository reservationRepository,
             ClientRepository clientRepository,
-            VehiculeRepository vehiculeRepository) {
+            VehiculeRepository vehiculeRepository,
+            ReservationMapper reservationMapper) {
         this.reservationRepository = reservationRepository;
         this.clientRepository = clientRepository;
         this.vehiculeRepository = vehiculeRepository;
+        this.reservationMapper = reservationMapper;
     }
 
     @Override
@@ -40,7 +44,7 @@ public class ReservationServiceImpl implements IReservationService {
         appliquerDTO(reservation, dto);
 
         Reservation enregistree = reservationRepository.save(reservation);
-        return ReservationMapper.toDTO(enregistree);
+        return toDTO(enregistree);
     }
 
     @Override
@@ -48,7 +52,7 @@ public class ReservationServiceImpl implements IReservationService {
     public List<ReservationDTO> afficherReservations() {
         return reservationRepository.findAll()
                 .stream()
-                .map(ReservationMapper::toDTO)
+                .map(this::toDTO)
                 .toList();
     }
 
@@ -56,7 +60,7 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional(readOnly = true)
     public Optional<ReservationDTO> afficherReservationParId(Long id) {
         return reservationRepository.findById(id)
-                .map(ReservationMapper::toDTO);
+                .map(this::toDTO);
     }
 
     @Override
@@ -68,7 +72,7 @@ public class ReservationServiceImpl implements IReservationService {
         appliquerDTO(existante, dto);
 
         Reservation modifiee = reservationRepository.save(existante);
-        return ReservationMapper.toDTO(modifiee);
+        return toDTO(modifiee);
     }
 
     private void appliquerDTO(Reservation reservation, ReservationDTO dto) {
@@ -104,5 +108,41 @@ public class ReservationServiceImpl implements IReservationService {
         }
 
         reservationRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> afficherReservationsDto() {
+        return reservationRepository.findAll().stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> afficherReservationsParClient(
+            Long idClient) {
+        if (!clientRepository.existsById(idClient)) {
+            throw new NoSuchElementException(
+                    "Client introuvable : " + idClient);
+        }
+        return reservationRepository.findByClientIdClient(idClient).stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
+
+    private ReservationDTO toDTO(Reservation reservation) {
+        ReservationDTO dto = new ReservationDTO();
+        dto.setIdReservation(reservation.getIdReservation());
+        dto.setDateDebut(reservation.getDateDebut());
+        dto.setDateFin(reservation.getDateFin());
+        dto.setStatut(reservation.getStatut());
+        if (reservation.getClient() != null) {
+            dto.setIdClient(reservation.getClient().getIdClient());
+        }
+        if (reservation.getVehicule() != null) {
+            dto.setIdVehicule(reservation.getVehicule().getIdVehicule());
+        }
+        return dto;
     }
 }

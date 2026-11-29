@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationDTO;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -25,8 +26,14 @@ public class ReservationController {
 
     // Afficher toutes les réservations
     @GetMapping
-    public List<ReservationDTO> afficherReservations() {
-        return reservationService.afficherReservations();
+    public List<ReservationResponseDto> afficherReservations() {
+        return reservationService.afficherReservationsDto();
+    }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDto> afficherReservationsParClient(
+            @PathVariable Long idClient) {
+        return reservationService.afficherReservationsParClient(idClient);
     }
 
     // Afficher une réservation par son ID

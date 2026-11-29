@@ -1,20 +1,21 @@
 
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.web.dto.ClientRequestDto;
+import tn.esprit.autoloc.web.dto.ClientResponseDto;
 
 import java.util.List;
 import java.util.Optional;
 
 public interface IClientService {
 
-    Client ajouterClient(Client client);
+    ClientResponseDto ajouterClient(ClientRequestDto request);
 
-    List<Client> afficherClients();
+    List<ClientResponseDto> afficherClients();
 
-    Optional<Client> afficherClientParId(Long id);
+    Optional<ClientResponseDto> afficherClientParId(Long id);
 
-    Client modifierClient(Long id, Client client);
+    ClientResponseDto modifierClient(Long id, ClientRequestDto request);
 
     void supprimerClient(Long id);
 }

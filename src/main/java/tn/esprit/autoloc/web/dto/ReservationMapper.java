@@ -1,34 +1,17 @@
-
 package tn.esprit.autoloc.web.dto;
 
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import tn.esprit.autoloc.domain.Reservation;
 
-public class ReservationMapper {
+@Mapper(componentModel = "spring")
+public interface ReservationMapper {
 
-    private ReservationMapper() {
-        // Classe utilitaire de conversion.
-    }
-
-    public static ReservationDTO toDTO(Reservation reservation) {
-        if (reservation == null) {
-            return null;
-        }
-
-        ReservationDTO dto = new ReservationDTO();
-
-        dto.setIdReservation(reservation.getIdReservation());
-        dto.setDateDebut(reservation.getDateDebut());
-        dto.setDateFin(reservation.getDateFin());
-        dto.setStatut(reservation.getStatut());
-
-        if (reservation.getClient() != null) {
-            dto.setIdClient(reservation.getClient().getIdClient());
-        }
-
-        if (reservation.getVehicule() != null) {
-            dto.setIdVehicule(reservation.getVehicule().getIdVehicule());
-        }
-
-        return dto;
-    }
+    @Mapping(source = "client.nom", target = "clientNom")
+    @Mapping(source = "client.prenom", target = "clientPrenom")
+    @Mapping(source = "vehicule.marque", target = "vehiculeMarque")
+    @Mapping(source = "vehicule.modele", target = "vehiculeModele")
+    @Mapping(source = "vehicule.immatriculation",
+            target = "vehiculeImmatriculation")
+    ReservationResponseDto toResponseDto(Reservation reservation);
 }

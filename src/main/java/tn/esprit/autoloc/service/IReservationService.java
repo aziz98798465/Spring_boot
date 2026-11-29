@@ -2,6 +2,7 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.web.dto.ReservationDTO;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,4 +18,8 @@ public interface IReservationService {
     ReservationDTO modifierReservation(Long id, ReservationDTO reservationDTO);
 
     void supprimerReservation(Long id);
+
+    List<ReservationResponseDto> afficherReservationsDto();
+
+    List<ReservationResponseDto> afficherReservationsParClient(Long idClient);
 }
