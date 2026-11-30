@@ -14,6 +14,7 @@ import tn.esprit.autoloc.web.dto.ReservationDTO;
 import tn.esprit.autoloc.web.dto.ReservationMapper;
 import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -127,6 +128,22 @@ public class ReservationServiceImpl implements IReservationService {
                     "Client introuvable : " + idClient);
         }
         return reservationRepository.findByClientIdClient(idClient).stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> rechercherDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date).stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> rechercherFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date).stream()
                 .map(reservationMapper::toResponseDto)
                 .toList();
     }

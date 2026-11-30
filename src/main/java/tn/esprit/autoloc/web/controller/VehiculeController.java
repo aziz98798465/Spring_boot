@@ -10,10 +10,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.dto.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -53,11 +56,85 @@ public class VehiculeController {
     @GetMapping("/recherche")
     public Page<VehiculeDTO> rechercher(
             @RequestParam String ville,
-            @RequestParam tn.esprit.autoloc.domain.CategorieVehicule categorie,
+            @RequestParam CategorieVehicule categorie,
             Pageable pageable) {
         return vehiculeService.rechercherParVilleEtCategorie(
                         ville, categorie, pageable)
                 .map(VehiculeMapper::toDTO);
+    }
+
+    @GetMapping("/recherche/marque")
+    public List<VehiculeDTO> rechercherParMarque(@RequestParam String marque) {
+        return convertir(vehiculeService.rechercherParMarque(marque));
+    }
+
+    @GetMapping("/recherche/categorie")
+    public List<VehiculeDTO> rechercherParCategorie(
+            @RequestParam CategorieVehicule categorie) {
+        return convertir(vehiculeService.rechercherParCategorie(categorie));
+    }
+
+    @GetMapping("/recherche/marque-contient")
+    public List<VehiculeDTO> rechercherMarqueContenant(
+            @RequestParam String texte) {
+        return convertir(vehiculeService.rechercherParMarqueContenant(texte));
+    }
+
+    @GetMapping("/recherche/modele-commence-par")
+    public List<VehiculeDTO> rechercherModeleCommencantPar(
+            @RequestParam String prefixe) {
+        return convertir(
+                vehiculeService.rechercherParModeleCommencantPar(prefixe));
+    }
+
+    @GetMapping("/recherche/tarif-superieur")
+    public List<VehiculeDTO> rechercherTarifSuperieur(
+            @RequestParam BigDecimal tarif) {
+        return convertir(vehiculeService.rechercherAvecTarifSuperieurA(tarif));
+    }
+
+    @GetMapping("/recherche/tarif-inferieur")
+    public List<VehiculeDTO> rechercherTarifInferieur(
+            @RequestParam BigDecimal tarif) {
+        return convertir(vehiculeService.rechercherAvecTarifInferieurA(tarif));
+    }
+
+    @GetMapping("/recherche/tarif-minimum")
+    public List<VehiculeDTO> rechercherTarifMinimum(
+            @RequestParam BigDecimal tarif) {
+        return convertir(
+                vehiculeService.rechercherAvecTarifSuperieurOuEgalA(tarif));
+    }
+
+    @GetMapping("/recherche/marque-disponible")
+    public List<VehiculeDTO> rechercherMarqueDisponible(
+            @RequestParam String marque) {
+        return convertir(vehiculeService.rechercherParMarqueEtStatut(
+                marque, StatutVehicule.DISPONIBLE));
+    }
+
+    @GetMapping("/recherche/suv-ou-berline")
+    public List<VehiculeDTO> rechercherSuvOuBerline() {
+        return convertir(vehiculeService.rechercherSuvOuBerline());
+    }
+
+    @GetMapping("/recherche/marque-tarif-inferieur")
+    public List<VehiculeDTO> rechercherMarqueTarifInferieur(
+            @RequestParam String marque,
+            @RequestParam BigDecimal tarif) {
+        return convertir(
+                vehiculeService.rechercherParMarqueEtTarifMaximum(marque, tarif));
+    }
+
+    @GetMapping("/disponibles/tarif-croissant")
+    public List<VehiculeDTO> afficherDisponiblesParTarifCroissant() {
+        return convertir(
+                vehiculeService.rechercherDisponiblesParTarifCroissant());
+    }
+
+    @GetMapping("/tarif-decroissant")
+    public List<VehiculeDTO> afficherParTarifDecroissant() {
+        return convertir(vehiculeService.rechercherParTarifDecroissant());
     }
 
     @PostMapping
@@ -98,5 +175,9 @@ public class VehiculeController {
         }
 
         return ResponseEntity.noContent().build();
+    }
+
+    private List<VehiculeDTO> convertir(List<Vehicule> vehicules) {
+        return vehicules.stream().map(VehiculeMapper::toDTO).toList();
     }
 }

@@ -51,6 +51,83 @@
       ]
     },
     {
+      "name": "04 - Atelier Spring Data JPA Keywords",
+      "item": [
+        {
+          "name": "01 - Véhicules par marque",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/marque?marque=Toyota" }
+        },
+        {
+          "name": "02 - Véhicules par catégorie",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/categorie?categorie=SUV" }
+        },
+        {
+          "name": "03 - Véhicules disponibles",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/disponibles?page=0&size=20" }
+        },
+        {
+          "name": "04 - Agences par ville",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agences/recherche/ville?ville=Tunis" }
+        },
+        {
+          "name": "05 - Marque contenant un texte",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/marque-contient?texte=toy" }
+        },
+        {
+          "name": "06 - Modèle commençant par un texte",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/modele-commence-par?prefixe=Cor" }
+        },
+        {
+          "name": "07 - Agences dont le nom se termine par un texte",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agences/recherche/nom-termine-par?suffixe=Centre" }
+        },
+        {
+          "name": "08 - Tarif supérieur à 100 DT",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/tarif-superieur?tarif=100" }
+        },
+        {
+          "name": "09 - Tarif inférieur à 50 DT",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/tarif-inferieur?tarif=50" }
+        },
+        {
+          "name": "10 - Tarif supérieur ou égal à 80 DT",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/tarif-minimum?tarif=80" }
+        },
+        {
+          "name": "11 - Marque et statut disponible",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/marque-disponible?marque=Toyota" }
+        },
+        {
+          "name": "12 - Catégorie SUV ou BERLINE",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/suv-ou-berline" }
+        },
+        {
+          "name": "13 - Marque et tarif inférieur à 100 DT",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/recherche/marque-tarif-inferieur?marque=Toyota&tarif=100" }
+        },
+        {
+          "name": "14 - Réservations après une date de début",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/recherche/date-debut-apres?date=2026-01-01" }
+        },
+        {
+          "name": "15 - Réservations avant une date de fin",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/recherche/date-fin-avant?date=2026-12-31" }
+        },
+        {
+          "name": "16 - Maintenances entre deux dates de fin",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/maintenances/recherche/date-fin?du=2026-01-01&au=2026-12-31" }
+        },
+        {
+          "name": "17 - Véhicules disponibles par tarif croissant",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/disponibles/tarif-croissant" }
+        },
+        {
+          "name": "18 - Véhicules par tarif décroissant",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicules/tarif-decroissant" }
+        }
+      ]
+    },
+    {
       "name": "10 - Validations",
       "item": [
         {

@@ -11,6 +11,7 @@ import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationDTO;
 import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -34,6 +35,18 @@ public class ReservationController {
     public List<ReservationResponseDto> afficherReservationsParClient(
             @PathVariable Long idClient) {
         return reservationService.afficherReservationsParClient(idClient);
+    }
+
+    @GetMapping("/recherche/date-debut-apres")
+    public List<ReservationResponseDto> rechercherDebutApres(
+            @RequestParam LocalDate date) {
+        return reservationService.rechercherDebutApres(date);
+    }
+
+    @GetMapping("/recherche/date-fin-avant")
+    public List<ReservationResponseDto> rechercherFinAvant(
+            @RequestParam LocalDate date) {
+        return reservationService.rechercherFinAvant(date);
     }
 
     // Afficher une réservation par son ID

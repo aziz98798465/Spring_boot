@@ -9,6 +9,7 @@ import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -97,5 +98,84 @@ public class VehiculeService implements IVehiculeService {
             String ville, CategorieVehicule categorie, Pageable pageable) {
         return vehiculeRepository.findByAgenceVilleIgnoreCaseAndCategorie(
                 ville, categorie, pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParCategorie(
+            CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParMarqueContenant(String texte) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(texte);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParModeleCommencantPar(String prefixe) {
+        return vehiculeRepository.findByModeleStartingWithIgnoreCase(prefixe);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherAvecTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherAvecTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherAvecTarifSuperieurOuEgalA(
+            BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParMarqueEtStatut(
+            String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(
+                CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParMarqueEtTarifMaximum(
+            String marque, BigDecimal tarifMaximum) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(
+                marque, tarifMaximum);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherDisponiblesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(
+                StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 }
