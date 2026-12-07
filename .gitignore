@@ -31,6 +31,3 @@ build/
 
 ### VS Code ###
 .vscode/
-
-### Generated local JDK artifacts ###
-src/main/java/**/oracleJdk-*/
